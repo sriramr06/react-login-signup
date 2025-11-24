@@ -1,0 +1,506 @@
+/* AuthForms.jsx(for register) */
+.register-form-container {
+  max-height: 90vh;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.register-form-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.register-form-container::-webkit-scrollbar-track {
+  background: #1a1a1a;
+  border-radius: 3px;
+}
+
+.register-form-container::-webkit-scrollbar-thumb {
+  background: #ffd700;
+  border-radius: 3px;
+}
+
+.register-form-container::-webkit-scrollbar-thumb:hover {
+  background: #ffed4a;
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.form-row .input-box {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+/* Password Field with Toggle */
+.input-box.password-field {
+  position: relative;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  background: transparent;
+  border: none;
+  font-size: 1.1rem;
+  z-index: 2;
+  padding: 5px;
+}
+
+.password-toggle:hover {
+  color: #ffd700;
+}
+
+/* Select Dropdown Styling */
+.input-box select {
+  appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffd700'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 14px;
+}
+
+/* Form Buttons Grid */
+.form-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #333 0%, #555 100%) !important;
+  color: #ffd700 !important;
+  border: 1px solid #444 !important;
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(135deg, #444 0%, #666 100%) !important;
+  box-shadow: 0 5px 15px rgba(255, 215, 0, 0.2) !important;
+  color: #ffed4a !important;
+}
+
+/* Terms checkbox styling */
+.remember-forgot.terms {
+  margin: 15px 0;
+}
+
+.remember-forgot.terms label {
+  font-size: 0.85rem;
+  line-height: 1.4;
+  display: flex;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.remember-forgot.terms input[type="checkbox"] {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* Date input specific styles */
+.input-box input[type="date"] {
+  color-scheme: dark;
+}
+
+.input-box input[type="date"]:valid {
+  color: #e0e0e0;
+}
+
+.input-box input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.8);
+  cursor: pointer;
+  padding: 5px;
+}
+
+/* Compact form layout for better space usage */
+.register-form .input-box {
+  margin-bottom: 15px;
+}
+
+.register-form h2 {
+  margin-bottom: 20px;
+}
+
+/* Plan price display */
+.plan-price {
+  color: #ffd700;
+  font-weight: 600;
+  font-size: 0.8rem;
+  margin-left: 8px;
+}
+
+/* Error and success states */
+.input-box.error input,
+.input-box.error select {
+  border-color: #ff4444;
+  box-shadow: 0 0 0 2px rgba(255, 68, 68, 0.1);
+}
+
+.input-box.error label {
+  color: #ff4444;
+}
+
+.error-message {
+  color: #ff4444;
+  font-size: 0.75rem;
+  margin-top: 5px;
+  display: block;
+}
+
+.input-box.success input,
+.input-box.success select {
+  border-color: #00C851;
+  box-shadow: 0 0 0 2px rgba(0, 200, 81, 0.1);
+}
+
+/* Responsive adjustments for register form */
+@media (max-width: 1024px) {
+  .form-row {
+    gap: 10px;
+  }
+
+  .form-container {
+    padding: 25px;
+  }
+}
+
+@media (max-width: 768px) {
+  .form-row {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .form-buttons {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .register-form-container {
+    max-height: none;
+    overflow-y: visible;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-container {
+    padding: 20px 15px;
+  }
+
+  .greet-panel {
+    padding: 25px 15px;
+  }
+
+  .form-row {
+    gap: 10px;
+  }
+
+  .input-box input,
+  .input-box select {
+    padding: 10px 12px;
+    font-size: 0.85rem;
+  }
+
+  .btn {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Small laptop screens (768px - 1024px) */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .main-container {
+    max-width: 900px;
+    max-height: 95vh;
+  }
+
+  .form-container {
+    padding: 25px;
+  }
+
+  .greet-panel {
+    padding: 30px 20px;
+  }
+
+  .input-box input,
+  .input-box select {
+    padding: 11px 14px;
+  }
+}
+
+/* Height adjustments for very short screens */
+@media (max-height: 700px) {
+  .main-container {
+    max-height: 95vh;
+  }
+
+  .greet-panel {
+    min-height: 300px;
+    padding: 25px 20px;
+  }
+
+  .form-container {
+    padding: 20px;
+  }
+
+  .input-box {
+    margin-bottom: 12px;
+  }
+
+  .btn {
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+}
+
+/* Add to your existing AuthForms.css */
+
+.main-content {
+  margin-top: 70px;
+  width: 100%;
+  min-height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    margin-top: 60px;
+    min-height: calc(100vh - 60px);
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content {
+    margin-top: 80px;
+    min-height: calc(100vh - 80px);
+    padding: 10px;
+  }
+}
+
+/* Popup Styles */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  backdrop-filter: blur(5px);
+}
+
+.popup {
+  background: #1a1a1a;
+  border-radius: 12px;
+  padding: 0;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  border: 1px solid #333;
+  animation: popupSlideIn 0.3s ease-out;
+}
+
+.popup.success {
+  border-top: 4px solid #00C851;
+}
+
+.popup.warning {
+  border-top: 4px solid #ffbb33;
+}
+
+.popup.error {
+  border-top: 4px solid #ff4444;
+}
+
+.popup.info {
+  border-top: 4px solid #33b5e5;
+}
+
+.popup-content {
+  padding: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.popup-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.popup-close:hover {
+  color: #ffd700;
+}
+
+.popup-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.popup.success .popup-icon {
+  color: #00C851;
+}
+
+.popup.warning .popup-icon {
+  color: #ffbb33;
+}
+
+.popup.error .popup-icon {
+  color: #ff4444;
+}
+
+.popup.info .popup-icon {
+  color: #33b5e5;
+}
+
+.popup h3 {
+  color: #e0e0e0;
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+.popup-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.btn-confirm {
+  background: linear-gradient(135deg, #00C851 0%, #007E33 100%) !important;
+  color: white !important;
+  border: none !important;
+  flex: 1;
+}
+
+.btn-confirm:hover {
+  background: linear-gradient(135deg, #007E33 0%, #00C851 100%) !important;
+}
+
+.btn-cancel {
+  background: linear-gradient(135deg, #666 0%, #444 100%) !important;
+  color: #e0e0e0 !important;
+  border: 1px solid #555 !important;
+  flex: 1;
+}
+
+.btn-cancel:hover {
+  background: linear-gradient(135deg, #777 0%, #555 100%) !important;
+}
+
+@keyframes popupSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50px) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Enhanced Error States */
+.input-box.error input,
+.input-box.error select {
+  border-color: #ff4444 !important;
+  box-shadow: 0 0 0 2px rgba(255, 68, 68, 0.1) !important;
+}
+
+.input-box.error label {
+  color: #ff4444 !important;
+}
+
+.error-message {
+  color: #ff4444;
+  font-size: 0.75rem;
+  margin-top: 5px;
+  display: block;
+  text-align: left;
+}
+
+.remember-forgot.terms.error label {
+  color: #ff4444 !important;
+}
+
+/* Plan Select Container */
+.plan-select-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.plan-price {
+  color: #ffd700;
+  font-weight: 600;
+  font-size: 0.8rem;
+  margin-left: 10px;
+  white-space: nowrap;
+}
+
+/* Password field adjustments */
+.password-field {
+  position: relative;
+}
+
+.password-field .error-message {
+  position: absolute;
+  bottom: -18px;
+  left: 0;
+}
+
+/* Form row error spacing */
+.form-row .input-box {
+  position: relative;
+}
+
+.form-row .error-message {
+  position: absolute;
+  bottom: -18px;
+  left: 0;
+}
+
+/* Responsive popup */
+@media (max-width: 480px) {
+  .popup {
+    width: 95%;
+    margin: 20px;
+  }
+
+  .popup-content {
+    padding: 25px 20px;
+  }
+
+  .popup-buttons {
+    flex-direction: column;
+  }
+}
+
+

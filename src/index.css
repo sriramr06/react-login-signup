@@ -1,0 +1,365 @@
+/* Index.css (LoginForm)*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+@import url('https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css');
+
+/* Main Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e0e0e0;
+  padding: 20px;
+}
+
+.main-container {
+  display: flex;
+  max-width: 1000px;
+  width: 95%;
+  max-height: 90vh;
+  background: #1a1a1a;
+  border-radius: 15px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  border: 1px solid #333;
+}
+
+/* Greet Panel */
+.greet-panel {
+  flex: 1;
+  background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%);
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  min-height: 500px;
+}
+
+.greet-panel h2 {
+  color: #ffd700;
+  font-size: 2rem;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.greet-panel p {
+  color: #b0b0b0;
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 300px;
+}
+
+/* Form Container */
+.form-container {
+  flex: 1;
+  background: #0c0c0c;
+  padding: 30px;
+  border-left: 1px solid #333;
+  overflow-y: auto;
+  max-height: 90vh;
+}
+
+.login-form h2 {
+  color: #ffd700;
+  font-size: 1.8rem;
+  margin-bottom: 25px;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Input Boxes */
+.input-box {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.input-box input,
+.input-box select {
+  width: 100%;
+  padding: 12px 15px;
+  background: #1a1a1a;
+  border: 2px solid #333;
+  border-radius: 8px;
+  color: #e0e0e0;
+  font-size: 0.9rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.input-box input:focus,
+.input-box select:focus {
+  border-color: #ffd700;
+  box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.1);
+}
+
+.input-box label {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: #888;
+  font-size: 0.9rem;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  background: #1a1a1a;
+  padding: 0 5px;
+}
+
+.input-box input:focus+label,
+.input-box input:not(:placeholder-shown)+label,
+.input-box select:focus+label,
+.input-box select:valid+label {
+  top: 0;
+  font-size: 0.8rem;
+  color: #ffd700;
+  background: #0c0c0c;
+}
+
+/* Remember Forgot */
+.remember-forgot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  font-size: 0.85rem;
+}
+
+.remember-forgot label {
+  display: flex;
+  align-items: center;
+  color: #b0b0b0;
+  cursor: pointer;
+}
+
+.remember-forgot input[type="checkbox"] {
+  margin-right: 8px;
+  accent-color: #ffd700;
+}
+
+.remember-forgot a {
+  color: #ffd700;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.remember-forgot a:hover {
+  color: #ffed4a;
+  text-decoration: underline;
+}
+
+/* Buttons */
+.btn {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #ffd700 0%, #ffed4a 100%);
+  border: none;
+  border-radius: 8px;
+  color: #0c0c0c;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 15px;
+}
+
+.btn:hover {
+  background: linear-gradient(135deg, #ffed4a 0%, #ffd700 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+}
+
+/* Login Register */
+.login-register {
+  text-align: center;
+}
+
+.login-register p {
+  color: #b0b0b0;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+}
+
+.login-register .btn {
+  background: linear-gradient(135deg, #333 0%, #555 100%);
+  color: #ffd700;
+  border: 1px solid #444;
+}
+
+.login-register .btn:hover {
+  background: linear-gradient(135deg, #444 0%, #666 100%);
+  box-shadow: 0 5px 15px rgba(255, 215, 0, 0.2);
+}
+
+.register-link {
+  color: #ffd700;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+.register-link:hover {
+  color: #ffed4a;
+  text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .header-container {
+      padding: 0 1rem;
+      height: 60px;
+    }
+  
+    .header-brand {
+      font-size: 1.5rem;
+    }
+  
+    .header-nav {
+      gap: 1.5rem;
+    }
+  
+    .nav-link {
+      font-size: 0.9rem;
+    }
+
+  .main-container {
+    flex-direction: column;
+    width: 100%;
+    max-height: none;
+  }
+
+  .form-container {
+    border-left: none;
+    border-top: 1px solid #333;
+    max-height: none;
+  }
+
+  .greet-panel,
+  .form-container {
+    padding: 30px 20px;
+  }
+
+  .greet-panel {
+    min-height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+
+  .header-container {
+    flex-direction: column;
+    height: auto;
+    padding: 1rem;
+    gap: 1rem;
+  }
+    
+  .header-nav {
+    gap: 1rem;
+  }
+    
+  .nav-link {
+    font-size: 0.85rem;
+  }
+
+  .greet-panel h2 {
+    font-size: 1.6rem;
+  }
+
+  .login-form h2 {
+    font-size: 1.4rem;
+  }
+
+  .remember-forgot {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+}
+
+/* Dark Theme Header Styles */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(12, 12, 12, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  border-bottom: 1px solid #333;
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 10px;
+  height: 70px;
+}
+
+.header-brand {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #ffd700;
+  text-decoration: none;
+  letter-spacing: -0.5px;
+  transition: all 0.3s ease;
+}
+
+.header-brand:hover {
+  color: #ffed4a;
+  transform: translateY(-1px);
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-link {
+  color: #e0e0e0;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 0.5rem 0;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #ffd700;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #ffd700;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
